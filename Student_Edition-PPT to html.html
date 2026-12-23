@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Grade 3 ESL Unit 5 Review — Student Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=nmbbv6ZHIjv4nw519v5XKacDVls1-K4toiO59IqnH2NpY9CL6p2AMJt8eVDJvN2bS41PN39jXfXdl2g7h6248sPUTQ83olHqcBLP12e9xKzB4wIOmLNsP4uNqMXVWeSjPOS7TNa1_iZgLxNbwhZEGLbDYs1tC98jlQftLU1So3MOhhqHAoXHVveUGATI1TSc-n8s8ROhNULuZLKwnwTZMHHpMxknK1AA4V1FVaint2z825d7R9l5kMGEHTIyjGXsSq57ua8_SaqshLkX_7UtEIqylfqeAiN8nW57K_ltsTdITrs1J_nvjKASh9c2iHGI6ZKhfSDlKFTGEfVwMuZY8TeiARPSb4X1_y_pZSh7ixU" charset="UTF-8"></script><script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker Style Tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #dcf4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.2);
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-3px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Semantic & Focus Tokens */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: var(--primary);
+
+      /* 3. Type Scale (Focused Tool with >=16px body for Sticker legibility) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.65rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* 4. Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Hero Block */
+    .hero-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pill-toggle:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .pill-toggle:active { transform: var(--press-scale); }
+    .pill-toggle[aria-pressed="true"] {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .display-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Part Filter Segmented Bar */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+    }
+
+    .mode-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .mode-btn:hover {
+      transform: var(--pop-scale);
+      color: var(--on-surface);
+    }
+    .mode-btn:active { transform: var(--press-scale); }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Live Score & Progress HUD */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .hud-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: center;
+    }
+    .hud-card:nth-child(2) { box-shadow: var(--shadow-pink); }
+    .hud-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .hud-value {
+      font-weight: 900;
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .hud-value .accent-num { color: var(--primary); }
+    .hud-value .sub-unit {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lollipop Progress Track */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Active Question Card */
+    .quiz-stage {
+      container-type: inline-size;
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-lg);
+      animation: cardPopIn var(--dur-long) var(--ease-bounce);
+    }
+    .question-card[data-part="B"] { box-shadow: var(--shadow-sky); }
+    .question-card[data-part="C"] { box-shadow: var(--shadow-grape); }
+
+    @keyframes cardPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .part-badge[data-part="B"] {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .part-badge[data-part="C"] {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    .q-number-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .vowel-underline {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-decoration-color: var(--primary);
+      text-underline-offset: 4px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* Context Sentence / Fill-in-Blank Box */
+    .sentence-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .sentence-pair {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sentence-pair-item {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .sentence-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      flex: 0 0 auto;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      padding: 2px var(--space-md);
+      margin: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .blank-slot.filled-correct {
+      background: var(--positive-container);
+      border: 2px solid var(--positive);
+      color: var(--positive);
+      transform: var(--pop-scale);
+    }
+    .blank-slot.filled-revealed {
+      background: var(--tertiary-container);
+      border: 2px solid var(--tertiary);
+      color: var(--on-surface);
+      transform: var(--pop-scale);
+    }
+
+    /* Multiple Choice Grid */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 540px) {
+      .choices-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .choice-btn:active:not(:disabled) { transform: var(--press-scale); }
+    .choice-btn:disabled { cursor: default; }
+
+    .choice-letter {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9375rem;
+    }
+
+    .choice-text {
+      flex: 1 1 auto;
+      line-height: 1.4;
+    }
+
+    .choice-status-icon {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .choice-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-positive);
+      transform: var(--pop-scale);
+    }
+    .choice-btn.is-correct .choice-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-error);
+    }
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.58;
+      box-shadow: none;
+    }
+
+    /* Word Bank (Part B) */
+    .word-bank-section {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .word-bank-header {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .word-bank-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .word-chip {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .word-chip:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .word-chip:active:not(:disabled) { transform: var(--press-scale); }
+    .word-chip:disabled { cursor: default; }
+
+    .word-chip.is-used {
+      background: var(--surface-container-high);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+      opacity: 0.55;
+      box-shadow: none;
+      text-decoration: line-through;
+    }
+    .word-chip.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+      transform: var(--pop-scale);
+      opacity: 1;
+      text-decoration: none;
+    }
+    .word-chip.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: var(--shadow-error);
+    }
+
+    /* Immediate Feedback Banner */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      animation: cardPopIn var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-container);
+      border: 2px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--warning-container);
+      border: 2px solid var(--warning);
+    }
+
+    .feedback-content {
+      flex: 1 1 280px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-title {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--positive);
+    }
+    .feedback-box.is-wrong .feedback-title {
+      color: var(--warning);
+    }
+    .feedback-detail {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+      line-height: 1.5;
+    }
+
+    /* Primary & Secondary Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl);
+      border: none;
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: var(--press-scale); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-large {
+      min-height: 56px;
+      padding: var(--space-md) var(--space-2xl);
+      font-size: 1.125rem;
+    }
+
+    /* Final Results Screen */
+    .results-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-xl);
+      box-shadow: var(--shadow-pink-deep);
+      display: grid;
+      gap: var(--space-xl);
+      animation: cardPopIn var(--dur-long) var(--ease-bounce);
+    }
+
+    .results-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .trophy-badge {
+      width: 92px;
+      height: 92px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .results-headline {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .results-headline em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .results-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stat-tile-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .stat-tile-value {
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-tile-value.is-pink { color: var(--primary); }
+    .stat-tile-value.is-grape { color: var(--secondary); }
+    .stat-tile-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Part Breakdown Lollipop Bars */
+    .breakdown-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .breakdown-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .breakdown-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+    .breakdown-score {
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+    .lollipop-track {
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .lollipop-bar {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .lollipop-bar.part-b { background: var(--data-3); }
+    .lollipop-bar.part-c { background: var(--data-2); }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .keyboard-hint {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Mobile Page Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-card,
+      .question-card,
+      .results-card {
+        padding: var(--space-lg) var(--space-md);
+        border-radius: var(--rounded);
+      }
+      .hud-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .hud-card:first-child {
+        grid-column: 1 / -1;
+      }
+      .mode-bar {
+        border-radius: var(--rounded);
+      }
+      .results-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Header & Mode Picker -->
+    <header class="hero-card">
+      <div class="hero-top-row">
+        <span class="kicker-pill">
+          <i data-lucide="globe-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Grade 3 ESL • Unit 5 Review (Version A)
+        </span>
+
+        <div class="utility-controls">
+          <button type="button" id="btn-shuffle" class="pill-toggle" aria-pressed="false" onclick="toggleShuffle()">
+            <i data-lucide="shuffle" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span id="shuffle-label">Order: Normal</span>
+          </button>
+          <button type="button" id="btn-sound" class="pill-toggle" aria-pressed="true" onclick="toggleSound()">
+            <i data-lucide="volume-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span id="sound-label">Sound: On</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="display-title">Our Incredible <em>Earth</em> Quiz</h1>
+        <p class="hero-subtitle">
+          Practice Phonics &amp; Spelling, My Words to Know, and Language &amp; Conventions. Pick a part below or play all 30 questions!
+        </p>
+      </div>
+
+      <nav class="mode-bar" aria-label="Quiz Section Filter">
+        <button type="button" class="mode-btn" data-mode="ALL" aria-pressed="true" onclick="selectMode('ALL')">
+          All Parts (30)
+        </button>
+        <button type="button" class="mode-btn" data-mode="A" aria-pressed="false" onclick="selectMode('A')">
+          Part A: Phonics (10)
+        </button>
+        <button type="button" class="mode-btn" data-mode="B" aria-pressed="false" onclick="selectMode('B')">
+          Part B: Word Bank (10)
+        </button>
+        <button type="button" class="mode-btn" data-mode="C" aria-pressed="false" onclick="selectMode('C')">
+          Part C: Grammar (10)
+        </button>
+      </nav>
+    </header>
+
+    <!-- Live Score & Progress HUD -->
+    <section class="hud-grid" aria-label="Live Quiz Progress and Score">
+      <div class="hud-card">
+        <div class="hud-label">
+          <span>Progress</span>
+          <span id="hud-percent">0%</span>
+        </div>
+        <div class="hud-value">
+          <span id="hud-progress-current" class="accent-num">1</span>
+          <span class="sub-unit" id="hud-progress-total">/ 30</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-label">
+          <span>Score</span>
+          <i data-lucide="star" aria-hidden="true" style="width:15px;height:15px;color:var(--primary);"></i>
+        </div>
+        <div class="hud-value">
+          <span id="hud-score" class="accent-num">0</span>
+          <span class="sub-unit" id="hud-score-total">/ 0</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-label">
+          <span>Streak</span>
+          <i data-lucide="flame" aria-hidden="true" style="width:15px;height:15px;color:var(--secondary);"></i>
+        </div>
+        <div class="hud-value">
+          <span id="hud-streak">0</span>
+          <span class="sub-unit">in a row</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Question Stage -->
+    <section id="quiz-stage" class="quiz-stage" aria-label="Quiz Question">
+      <article id="question-card" class="question-card" data-part="A">
+        <div class="question-meta">
+          <div class="meta-badges">
+            <span id="q-part-badge" class="part-badge" data-part="A">Part A • Phonics &amp; Spelling</span>
+            <span id="q-skill-tag" class="skill-tag">VCCCV</span>
+          </div>
+          <span id="q-counter-pill" class="q-number-pill">Question 1 of 30</span>
+        </div>
+
+        <h2 id="q-prompt" class="question-prompt">Loading question…</h2>
+
+        <div id="q-context-well" class="sentence-well is-hidden"></div>
+
+        <div id="q-interaction-area"></div>
+
+        <div id="feedback-box" class="feedback-box is-hidden" aria-live="polite">
+          <div class="feedback-content">
+            <div id="feedback-title" class="feedback-title"></div>
+            <p id="feedback-detail" class="feedback-detail"></p>
+          </div>
+          <button type="button" id="btn-next" class="btn btn-primary" onclick="nextQuestion()">
+            <span id="btn-next-label">Next Question</span>
+            <i data-lucide="arrow-right" aria-hidden="true" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+
+        <p id="keyboard-hint" class="keyboard-hint">
+          Tip: You can tap an answer or press keys A–D (or 1–4), then press Enter for the next question.
+        </p>
+      </article>
+    </section>
+
+    <!-- Final Score Celebration Screen -->
+    <section id="results-stage" class="is-hidden" aria-label="Quiz Final Score">
+      <div class="results-card">
+        <div class="results-hero">
+          <div class="trophy-badge" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="results-headline" class="results-headline">Awesome <em>Finish</em>!</h2>
+            <p id="results-message" class="hero-subtitle">You completed the quiz!</p>
+          </div>
+        </div>
+
+        <div class="results-stats-grid">
+          <div class="stat-tile">
+            <span class="stat-tile-label">Final Score</span>
+            <span id="res-score" class="stat-tile-value is-pink">0 / 30</span>
+            <span id="res-percent" class="stat-tile-caption">0% correct</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">Best Streak</span>
+            <span id="res-streak" class="stat-tile-value is-grape">0</span>
+            <span class="stat-tile-caption">correct answers in a row</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-label">Personal Best</span>
+            <span id="res-best" class="stat-tile-value">0%</span>
+            <span id="res-games" class="stat-tile-caption">1 round played</span>
+          </div>
+        </div>
+
+        <div id="breakdown-section" class="breakdown-list"></div>
+
+        <div class="results-actions">
+          <button type="button" id="btn-play-again" class="btn btn-primary btn-large" onclick="playAgain()">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:20px;height:20px;"></i>
+            Play Again
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="playAgainShuffled()">
+            <i data-lucide="shuffle" aria-hidden="true" style="width:18px;height:18px;"></i>
+            Shuffle &amp; Play Again
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       TEACHER QUESTION BANK — EASY TO EDIT!
+       -------------------------------------------------------------------------
+       Source: Grade 3 ESL Gifted Class — myView 2.2 Unit 5 Review (Version A)
+
+       HOW TO EDIT OR ADD QUESTIONS:
+       - Keep backtick template literals (`...`) around strings so apostrophes
+         and quotation marks never cause syntax errors.
+       - For Part A & Part C ("mcq"):
+           * options: array of 4 strings [A, B, C, D]
+           * answer:  0 for A, 1 for B, 2 for C, 3 for D
+       - For Part B ("word-bank"):
+           * sentence: use [[BLANK]] where the missing word goes
+           * answer:   the exact word string from WORD_BANK
+       - Formatting helper:
+           * Wrap letters in [[...]] inside prompts or MCQ options to underline
+             them cleanly (for example: `l[[aw]]n` -> l<u>aw</u>n).
+       ========================================================================= */
+
+    const WORD_BANK = [
+      `across`,
+      `remember`,
+      `happened`,
+      `against`,
+      `hour`,
+      `measure`,
+      `toward`,
+      `product`,
+      `door`,
+      `listen`
+    ];
+
+    const QUESTION_BANK = [
+      /* -----------------------------------------------------------------------
+         PART A: PHONICS & SPELLING (10 Questions)
+         ----------------------------------------------------------------------- */
+      {
+        id: `A1`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `VCCCV Syllables`,
+        type: `mcq`,
+        prompt: `What is the correct way to divide the VCCCV word "pumpkin" into syllables?`,
+        options: [
+          `p / umpkin`,
+          `pump / kin`,
+          `pumpki / n`,
+          `pu / mp / kin`
+        ],
+        answer: 1,
+        feedback: `Great thinking! In "pumpkin", the consonants "mp" stay with the first vowel sound, dividing between "pump" and "kin": pump / kin.`
+      },
+      {
+        id: `A2`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Final Stable Syllables`,
+        type: `mcq`,
+        prompt: `Which final-stable-syllable word is divided into syllables CORRECTLY?`,
+        options: [
+          `ang / le`,
+          `vis / i / on`,
+          `sta / b / le`,
+          `pud / dle`
+        ],
+        answer: 3,
+        feedback: `Yes! A consonant + -le final stable syllable stays together at the end, so "puddle" divides as pud / dle.`
+      },
+      {
+        id: `A3`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Vowel Sound aw/au/augh/al`,
+        type: `mcq`,
+        prompt: `Which underlined part has the same vowel sound as "l[[aw]]n"?`,
+        options: [
+          `b[[oa]]t`,
+          `[[au]]to`,
+          `l[[ou]]d`,
+          `sn[[ow]]`
+        ],
+        answer: 1,
+        feedback: `Spot on! "au" in "auto" makes the same /aw/ vowel sound as "aw" in "lawn".`
+      },
+      {
+        id: `A4`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Abbreviations`,
+        type: `mcq`,
+        prompt: `According to our textbook, what is the abbreviation of "Avenue"?`,
+        options: [
+          `Av.`,
+          `Ave.`,
+          `Aven.`,
+          `Avn`
+        ],
+        answer: 1,
+        feedback: `Correct! The textbook abbreviation for "Avenue" is "Ave." with a capital A and a period at the end.`
+      },
+      {
+        id: `A5`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Homographs`,
+        type: `mcq`,
+        prompt: `What does the word "upset" mean in this sentence?`,
+        sentence: `My stomach felt upset after I drank two cold milkshakes too quickly.`,
+        options: [
+          `to tip a glass over by mistake`,
+          `feeling sick or not well`,
+          `very cheerful and excited`,
+          `sleepy after a long hike`
+        ],
+        answer: 1,
+        feedback: `Nice context clues! When your stomach feels upset, it means feeling sick or not well.`
+      },
+      {
+        id: `A6`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Double Consonants`,
+        type: `mcq`,
+        prompt: `Which double-consonant word is divided into syllables CORRECTLY?`,
+        options: [
+          `sup / per`,
+          `a / ttic`,
+          `cott / on`,
+          `swi / mmer`
+        ],
+        answer: 0,
+        feedback: `You got it! Double consonants divide right between the twin letters: sup / per.`
+      },
+      {
+        id: `A7`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Vowel Sound aw/au/augh/al`,
+        type: `mcq`,
+        prompt: `Which underlined part has the same vowel sound as "n[[augh]]ty"?`,
+        options: [
+          `cl[[ou]]d`,
+          `br[[ow]]n`,
+          `cl[[o]]ck`,
+          `w[[al]]k`
+        ],
+        answer: 3,
+        feedback: `Awesome ear! "al" in "walk" has the same /aw/ vowel sound as "augh" in "naughty".`
+      },
+      {
+        id: `A8`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Double Consonants`,
+        type: `mcq`,
+        prompt: `Which double-consonant word is divided into syllables INCORRECTLY?`,
+        options: [
+          `din / ner`,
+          `win / ner`,
+          `su / mmer`,
+          `muf / fin`
+        ],
+        answer: 2,
+        feedback: `Sharp eyes! "su / mmer" is divided incorrectly — double consonants split between the two m's: sum / mer.`
+      },
+      {
+        id: `A9`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Abbreviations`,
+        type: `mcq`,
+        prompt: `According to our textbook, what is the abbreviation of "United Nations"?`,
+        options: [
+          `U.Na.`,
+          `Un.N.`,
+          `U.N.`,
+          `UN`
+        ],
+        answer: 2,
+        feedback: `Right! In our textbook, "United Nations" is abbreviated as "U.N." with periods after both capital letters.`
+      },
+      {
+        id: `A10`,
+        part: `A`,
+        partTitle: `Part A • Phonics & Spelling`,
+        skill: `Homographs`,
+        type: `mcq`,
+        prompt: `What does the word "match" mean in this sentence?`,
+        sentence: `Our family cheered during the exciting soccer match on television.`,
+        options: [
+          `a thin wooden stick used to light a candle`,
+          `to look exactly like another object`,
+          `a game between two teams`,
+          `to pair up two socks from the laundry`
+        ],
+        answer: 2,
+        feedback: `Goal! In sports like soccer, a "match" is a game between two teams.`
+      },
+
+      /* -----------------------------------------------------------------------
+         PART B: MY WORDS TO KNOW (10 Questions — Word Bank)
+         ----------------------------------------------------------------------- */
+      {
+        id: `B1`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Kindly shut the [[BLANK]] softly because the little baby is napping in the next room.`,
+        answer: `door`,
+        feedback: `Way to go! You shut a "door" softly so you do not wake the sleeping baby.`
+      },
+      {
+        id: `B2`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Since the learners like their current desks, they are [[BLANK]] switching seats before the test.`,
+        answer: `against`,
+        feedback: `Exactly! Being "against" something means you do not agree with it or do not want it to happen.`
+      },
+      {
+        id: `B3`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Grab a wooden ruler to [[BLANK]] the exact length of your desk.`,
+        answer: `measure`,
+        feedback: `Super! You use a ruler to "measure" how long something is.`
+      },
+      {
+        id: `B4`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `This fresh soap is such a wonderful [[BLANK]] that customers keep buying it.`,
+        answer: `product`,
+        feedback: `Nice job! A "product" is something made to be sold or bought by customers.`
+      },
+      {
+        id: `B5`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Students should [[BLANK]] closely whenever the teacher explains a new lesson.`,
+        answer: `listen`,
+        feedback: `You nailed it! Students "listen" closely with their ears to learn a new lesson.`
+      },
+      {
+        id: `B6`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Everyone wondered what [[BLANK]] to the lost storybook until the librarian spotted it on a shelf.`,
+        answer: `happened`,
+        feedback: `Great choice! "Happened" asks or tells what took place in the past.`
+      },
+      {
+        id: `B7`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Be sure to [[BLANK]] to turn in your assignment before heading home today.`,
+        answer: `remember`,
+        feedback: `Awesome! To "remember" means to keep something in your mind and not forget.`
+      },
+      {
+        id: `B8`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `As soon as her dad waves, the little girl happily sprints [[BLANK]] him.`,
+        answer: `toward`,
+        feedback: `Spot on! Running "toward" someone means moving in their direction.`
+      },
+      {
+        id: `B9`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Because the science quiz was challenging, it took our class nearly one [[BLANK]] to complete it.`,
+        answer: `hour`,
+        feedback: `Right on time! One "hour" is 60 minutes — a unit of time.`
+      },
+      {
+        id: `B10`,
+        part: `B`,
+        partTitle: `Part B • My Words to Know`,
+        skill: `Word Bank`,
+        type: `word-bank`,
+        prompt: `Choose the best word from the Word Bank to complete the sentence.`,
+        sentence: `Our elementary school sits right [[BLANK]] the road from a peaceful neighborhood park.`,
+        answer: `across`,
+        feedback: `Perfect! "Across" the road means on the other side of the street.`
+      },
+
+      /* -----------------------------------------------------------------------
+         PART C: LANGUAGE & CONVENTIONS (10 Questions)
+         ----------------------------------------------------------------------- */
+      {
+        id: `C1`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Compound Subjects`,
+        type: `mcq`,
+        prompt: `Which sentence combines the two sentences with a compound subject?`,
+        sentencePair: [
+          `The puppy naps on the sofa.`,
+          `The kitten naps on the sofa.`
+        ],
+        options: [
+          `The puppy and the kitten naps on the sofa.`,
+          `The puppy and the kitten napped on the sofa.`,
+          `The puppy and the kitten nap on the sofa.`,
+          `The puppy, and the kitten, nap on the sofa.`
+        ],
+        answer: 2,
+        feedback: `Great grammar! "The puppy and the kitten" is a plural compound subject in present tense, so it takes the plural verb "nap" with no extra commas.`
+      },
+      {
+        id: `C2`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Contractions`,
+        type: `mcq`,
+        prompt: `Choose the correct contraction to complete the sentence.`,
+        sentence: `My classmates told me _______ visiting my home after school.`,
+        options: [
+          `they're`,
+          `they'r`,
+          `theyr'e`,
+          `there're`
+        ],
+        answer: 0,
+        feedback: `Correct! "they're" is the contraction for "they are", with the apostrophe replacing the missing "a".`
+      },
+      {
+        id: `C3`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Contractions`,
+        type: `mcq`,
+        prompt: `Choose the correct contraction to complete the sentence.`,
+        sentence: `My brother feels exhausted, so _______ heading to bed early tonight.`,
+        options: [
+          `him`,
+          `he's`,
+          `he'd's`,
+          `hes'`
+        ],
+        answer: 1,
+        feedback: `Spot on! "he's" stands for "he is", and the apostrophe takes the place of the "i" in "is".`
+      },
+      {
+        id: `C4`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Compound Subjects`,
+        type: `mcq`,
+        prompt: `Which sentence combines the two sentences with a compound subject?`,
+        sentencePair: [
+          `Lily practices the piano at school.`,
+          `Her brother practices the piano at school.`
+        ],
+        options: [
+          `Lily and her brother practices the piano at school.`,
+          `Lily and her brother practice the piano at school.`,
+          `Lily, and her brother, practice the piano at school.`,
+          `Lily and her brother practicing the piano at school.`
+        ],
+        answer: 1,
+        feedback: `Nice work! Two people ("Lily and her brother") form a plural subject, so use the verb "practice".`
+      },
+      {
+        id: `C5`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Prepositional Phrases`,
+        type: `mcq`,
+        prompt: `Which part of the sentence is the prepositional phrase?`,
+        sentence: `My older sister strolled along the quiet river.`,
+        options: [
+          `My older sister`,
+          `strolled along`,
+          `along the quiet river`,
+          `quiet river`
+        ],
+        answer: 2,
+        feedback: `Yes! A prepositional phrase starts with a preposition ("along") and ends with its noun ("river"): "along the quiet river".`
+      },
+      {
+        id: `C6`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Commas in a Series`,
+        type: `mcq`,
+        prompt: `Which sentence uses commas in a series CORRECTLY?`,
+        options: [
+          `The kids tidied their rooms fed the puppy, and helped with chores.`,
+          `The kids tidied their rooms, fed the puppy, and helped with chores.`,
+          `The kids tidied, their rooms, fed the puppy and helped with chores.`,
+          `The kids tidied their rooms, fed the puppy and, helped with chores.`
+        ],
+        answer: 1,
+        feedback: `Awesome! When listing three or more actions in a series, place a comma after each item before "and".`
+      },
+      {
+        id: `C7`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Prepositional Phrases`,
+        type: `mcq`,
+        prompt: `Which part of the sentence is the prepositional phrase?`,
+        sentence: `A gray squirrel scampered up the tree.`,
+        options: [
+          `A gray squirrel`,
+          `scampered up`,
+          `gray squirrel scampered`,
+          `up the tree`
+        ],
+        answer: 3,
+        feedback: `Correct! "up" is the preposition showing direction, and "up the tree" is the full prepositional phrase.`
+      },
+      {
+        id: `C8`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Compound Predicates`,
+        type: `mcq`,
+        prompt: `Which sentence combines the two sentences with a compound predicate?`,
+        sentencePair: [
+          `The boy unlocked the door.`,
+          `The boy sprinted outside to the garden.`
+        ],
+        options: [
+          `The boy unlocked the door and sprinted outside to the garden.`,
+          `The boy, unlocked the door, and sprinted outside to the garden.`,
+          `The boy unlocked the door and sprints outside to the garden.`,
+          `The boy unlocks the door and sprinted outside to the garden.`
+        ],
+        answer: 0,
+        feedback: `Well done! Both actions stay in past tense ("unlocked" and "sprinted") joined by "and", with no unnecessary commas.`
+      },
+      {
+        id: `C9`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Prepositions`,
+        type: `mcq`,
+        prompt: `Which word is the preposition in this sentence?`,
+        sentence: `The stray cat crept through the old wooden gate.`,
+        options: [
+          `through`,
+          `The stray`,
+          `crept through`,
+          `old wooden gate`
+        ],
+        answer: 0,
+        feedback: `You got it! "through" is the preposition showing where the stray cat moved.`
+      },
+      {
+        id: `C10`,
+        part: `C`,
+        partTitle: `Part C • Language & Conventions`,
+        skill: `Commas in a Series`,
+        type: `mcq`,
+        prompt: `Which sentence uses commas in a series CORRECTLY?`,
+        options: [
+          `We spotted lions monkeys and tigers at the wildlife park.`,
+          `We spotted lions, monkeys and, tigers at the wildlife park.`,
+          `We spotted, lions, monkeys, and tigers at the wildlife park.`,
+          `We spotted lions, monkeys, and tigers at the wildlife park.`
+        ],
+        answer: 3,
+        feedback: `Roar-some! Commas belong right after "lions" and "monkeys" to separate the three animals in the list.`
+      }
+    ];
+
+    /* =========================================================================
+       QUIZ STATE & RUNTIME
+       ========================================================================= */
+    const PRAISE_PHRASES = [
+      `Awesome job!`,
+      `Spot on!`,
+      `You nailed it!`,
+      `Super star work!`,
+      `Brilliant!`
+    ];
+
+    const state = {
+      mode: `ALL`,          /* 'ALL', 'A', 'B', 'C' */
+      shuffled: false,
+      soundOn: true,
+      deck: [],
+      currentIndex: 0,
+      score: 0,
+      answeredCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      hasAnsweredCurrent: false,
+      usedBankWords: new Set(),
+      partResults: {
+        A: { correct: 0, total: 0 },
+        B: { correct: 0, total: 0 },
+        C: { correct: 0, total: 0 }
+      },
+      bestPercent: 0,
+      gamesPlayed: 0
+    };
+
+    let audioCtx = null;
+
+    function playTone(isCorrect) {
+      if (!state.soundOn) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = isCorrect ? [523.25, 659.25, 783.99] : [311.13, 261.63];
+
+        notes.forEach(function (freq, idx) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = isCorrect ? `triangle` : `sine`;
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.22);
+        });
+      } catch (e) {
+        /* Audio is optional; ignore browser restrictions silently */
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function formatUnderlines(rawText) {
+      const safe = escapeHtml(rawText);
+      return safe.replace(/\[\[([^\]]+)\]\]/g, `<span class="vowel-underline">$1</span>`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildDeck() {
+      const filtered = state.mode === `ALL`
+        ? QUESTION_BANK.slice()
+        : QUESTION_BANK.filter(function (q) { return q.part === state.mode; });
+      return state.shuffled ? shuffleArray(filtered) : filtered;
+    }
+
+    function startQuiz() {
+      state.deck = buildDeck();
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answeredCount = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.hasAnsweredCurrent = false;
+      state.usedBankWords = new Set();
+      state.partResults = {
+        A: { correct: 0, total: 0 },
+        B: { correct: 0, total: 0 },
+        C: { correct: 0, total: 0 }
+      };
+
+      const quizStage = document.getElementById(`quiz-stage`);
+      const resultsStage = document.getElementById(`results-stage`);
+      if (quizStage) quizStage.classList.remove(`is-hidden`);
+      if (resultsStage) resultsStage.classList.add(`is-hidden`);
+
+      renderQuestion();
+      updateHud();
+    }
+
+    function updateHud() {
+      const total = state.deck.length || 1;
+      const currentDisplay = Math.min(state.currentIndex + 1, total);
+      const pct = Math.round((state.answeredCount / total) * 100);
+
+      const elProgCur = document.getElementById(`hud-progress-current`);
+      const elProgTot = document.getElementById(`hud-progress-total`);
+      const elPct = document.getElementById(`hud-percent`);
+      const elFill = document.getElementById(`progress-fill`);
+      const elAria = document.getElementById(`progress-bar-aria`);
+      const elScore = document.getElementById(`hud-score`);
+      const elScoreTot = document.getElementById(`hud-score-total`);
+      const elStreak = document.getElementById(`hud-streak`);
+
+      if (elProgCur) elProgCur.textContent = String(currentDisplay);
+      if (elProgTot) elProgTot.textContent = `/ ${total}`;
+      if (elPct) elPct.textContent = `${pct}%`;
+      if (elFill) elFill.style.width = `${pct}%`;
+      if (elAria) elAria.setAttribute(`aria-valuenow`, String(pct));
+      if (elScore) elScore.textContent = String(state.score);
+      if (elScoreTot) elScoreTot.textContent = `/ ${state.answeredCount}`;
+      if (elStreak) elStreak.textContent = String(state.streak);
+    }
+
+    function renderQuestion() {
+      const q = state.deck[state.currentIndex];
+      if (!q) return;
+
+      state.hasAnsweredCurrent = false;
+
+      const card = document.getElementById(`question-card`);
+      const partBadge = document.getElementById(`q-part-badge`);
+      const skillTag = document.getElementById(`q-skill-tag`);
+      const counterPill = document.getElementById(`q-counter-pill`);
+      const promptEl = document.getElementById(`q-prompt`);
+      const wellEl = document.getElementById(`q-context-well`);
+      const areaEl = document.getElementById(`q-interaction-area`);
+      const feedbackEl = document.getElementById(`feedback-box`);
+      const nextLabelEl = document.getElementById(`btn-next-label`);
+      const hintEl = document.getElementById(`keyboard-hint`);
+
+      if (card) {
+        card.setAttribute(`data-part`, q.part);
+        card.style.animation = `none`;
+        void card.offsetWidth;
+        card.style.animation = ``;
+      }
+      if (partBadge) {
+        partBadge.textContent = q.partTitle;
+        partBadge.setAttribute(`data-part`, q.part);
+      }
+      if (skillTag) skillTag.textContent = q.skill;
+      if (counterPill) counterPill.textContent = `Question ${state.currentIndex + 1} of ${state.deck.length}`;
+      if (promptEl) promptEl.innerHTML = formatUnderlines(q.prompt);
+      if (feedbackEl) feedbackEl.classList.add(`is-hidden`);
+      if (nextLabelEl) {
+        nextLabelEl.textContent = state.currentIndex === state.deck.length - 1
+          ? `See My Final Score`
+          : `Next Question`;
+      }
+
+      /* Context sentence / sentence pair / fill-in-blank */
+      if (wellEl) {
+        if (q.sentencePair && Array.isArray(q.sentencePair)) {
+          wellEl.classList.remove(`is-hidden`);
+          wellEl.innerHTML = `<div class="sentence-pair">` + q.sentencePair.map(function (line) {
+            return `<div class="sentence-pair-item"><span class="sentence-dot" aria-hidden="true"></span><span>${escapeHtml(line)}</span></div>`;
+          }).join(``) + `</div>`;
+        } else if (q.sentence) {
+          wellEl.classList.remove(`is-hidden`);
+          const safeSentence = escapeHtml(q.sentence);
+          wellEl.innerHTML = safeSentence.replace(
+            /\[\[BLANK\]\]/g,
+            `<span id="active-blank-slot" class="blank-slot">?</span>`
+          );
+        } else {
+          wellEl.classList.add(`is-hidden`);
+          wellEl.innerHTML = ``;
+        }
+      }
+
+      /* Interaction Area */
+      if (areaEl) {
+        if (q.type === `mcq`) {
+          const letters = [`A`, `B`, `C`, `D`];
+          areaEl.innerHTML = `<div class="choices-grid">` + q.options.map(function (opt, idx) {
+            return `
+              <button type="button" class="choice-btn" data-choice-idx="${idx}" onclick="submitMcq(${idx})">
+                <span class="choice-letter">${letters[idx]}</span>
+                <span class="choice-text">${formatUnderlines(opt)}</span>
+                <span class="choice-status-icon" aria-hidden="true"></span>
+              </button>
+            `;
+          }).join(``) + `</div>`;
+          if (hintEl) hintEl.classList.remove(`is-hidden`);
+        } else if (q.type === `word-bank`) {
+          areaEl.innerHTML = `
+            <div class="word-bank-section">
+              <div class="word-bank-header">
+                <i data-lucide="sparkles" aria-hidden="true" style="width:14px;height:14px;color:var(--primary);"></i>
+                <span>Word Bank — Tap the best word</span>
+              </div>
+              <div class="word-bank-grid">
+                ${WORD_BANK.map(function (word) {
+                  const isUsed = state.usedBankWords.has(word);
+                  return `
+                    <button type="button"
+                            class="word-chip ${isUsed ? `is-used` : ``}"
+                            data-word="${escapeHtml(word)}"
+                            ${isUsed ? `disabled` : ``}
+                            onclick="submitWordBank('${escapeHtml(word)}')">
+                      <span>${escapeHtml(word)}</span>
+                    </button>
+                  `;
+                }).join(``)}
+              </div>
+            </div>
+          `;
+          if (hintEl) hintEl.classList.add(`is-hidden`);
+        }
+      }
+
+      refreshIcons();
+    }
+
+    function submitMcq(selectedIndex) {
+      if (state.hasAnsweredCurrent) return;
+      const q = state.deck[state.currentIndex];
+      if (!q || q.type !== `mcq`) return;
+
+      state.hasAnsweredCurrent = true;
+      state.answeredCount += 1;
+      state.partResults[q.part].total += 1;
+
+      const isCorrect = selectedIndex === q.answer;
+      if (isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.partResults[q.part].correct += 1;
+      } else {
+        state.streak = 0;
+      }
+
+      playTone(isCorrect);
+
+      const buttons = document.querySelectorAll(`.choice-btn`);
+      buttons.forEach(function (btn) {
+        const idx = Number(btn.getAttribute(`data-choice-idx`));
+        btn.disabled = true;
+        const iconSlot = btn.querySelector(`.choice-status-icon`);
+
+        if (idx === q.answer) {
+          btn.classList.add(`is-correct`);
+          if (iconSlot) iconSlot.innerHTML = `<i data-lucide="check-circle-2" style="width:20px;height:20px;color:var(--positive);"></i>`;
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add(`is-wrong`);
+          if (iconSlot) iconSlot.innerHTML = `<i data-lucide="x-circle" style="width:20px;height:20px;color:var(--error);"></i>`;
+        } else {
+          btn.classList.add(`is-dimmed`);
+        }
+      });
+
+      const letters = [`A`, `B`, `C`, `D`];
+      showFeedback(isCorrect, q.feedback, `Correct answer: ${letters[q.answer]}`);
+      updateHud();
+      refreshIcons();
+    }
+
+    function submitWordBank(chosenWord) {
+      if (state.hasAnsweredCurrent) return;
+      const q = state.deck[state.currentIndex];
+      if (!q || q.type !== `word-bank`) return;
+
+      state.hasAnsweredCurrent = true;
+      state.answeredCount += 1;
+      state.partResults[q.part].total += 1;
+
+      const isCorrect = chosenWord === q.answer;
+      if (isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.partResults[q.part].correct += 1;
+      } else {
+        state.streak = 0;
+      }
+
+      /* Mark the true answer word as used for remaining Part B sentences */
+      state.usedBankWords.add(q.answer);
+
+      playTone(isCorrect);
+
+      const blankSlot = document.getElementById(`active-blank-slot`);
+      if (blankSlot) {
+        blankSlot.textContent = q.answer;
+        blankSlot.classList.add(isCorrect ? `filled-correct` : `filled-revealed`);
+      }
+
+      const chips = document.querySelectorAll(`.word-chip`);
+      chips.forEach(function (chip) {
+        const word = chip.getAttribute(`data-word`);
+        chip.disabled = true;
+        if (word === q.answer) {
+          chip.classList.add(`is-correct`);
+        } else if (word === chosenWord && !isCorrect) {
+          chip.classList.add(`is-wrong`);
+        }
+      });
+
+      showFeedback(isCorrect, q.feedback, `Best word: "${q.answer}"`);
+      updateHud();
+      refreshIcons();
+    }
+
+    function showFeedback(isCorrect, detailText, correctionLabel) {
+      const box = document.getElementById(`feedback-box`);
+      const title = document.getElementById(`feedback-title`);
+      const detail = document.getElementById(`feedback-detail`);
+
+      if (!box || !title || !detail) return;
+
+      box.classList.remove(`is-hidden`, `is-correct`, `is-wrong`);
+      box.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+
+      if (isCorrect) {
+        const praise = PRAISE_PHRASES[state.score % PRAISE_PHRASES.length];
+        title.innerHTML = `<i data-lucide="party-popper" aria-hidden="true" style="width:20px;height:20px;"></i> <span>${praise}</span>`;
+        detail.textContent = detailText;
+      } else {
+        title.innerHTML = `<i data-lucide="lightbulb" aria-hidden="true" style="width:20px;height:20px;"></i> <span>Good try! ${escapeHtml(correctionLabel)}</span>`;
+        detail.textContent = detailText;
+      }
+    }
+
+    function nextQuestion() {
+      if (!state.hasAnsweredCurrent) return;
+      if (state.currentIndex + 1 < state.deck.length) {
+        state.currentIndex += 1;
+        renderQuestion();
+        updateHud();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    async function finishQuiz() {
+      const quizStage = document.getElementById(`quiz-stage`);
+      const resultsStage = document.getElementById(`results-stage`);
+      if (quizStage) quizStage.classList.add(`is-hidden`);
+      if (resultsStage) resultsStage.classList.remove(`is-hidden`);
+
+      const total = state.deck.length || 1;
+      const pct = Math.round((state.score / total) * 100);
+
+      state.gamesPlayed += 1;
+      if (pct > state.bestPercent) state.bestPercent = pct;
+
+      /* Persist lightweight personal best via Gemini Notebook shim if available */
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            bestPercent: state.bestPercent,
+            gamesPlayed: state.gamesPlayed
+          });
+        } catch (e) {
+          /* Ignore persistence errors on standalone static hosting */
+        }
+      }
+
+      const headlineEl = document.getElementById(`results-headline`);
+      const msgEl = document.getElementById(`results-message`);
+      const resScore = document.getElementById(`res-score`);
+      const resPct = document.getElementById(`res-percent`);
+      const resStreak = document.getElementById(`res-streak`);
+      const resBest = document.getElementById(`res-best`);
+      const resGames = document.getElementById(`res-games`);
+      const breakdownEl = document.getElementById(`breakdown-section`);
+
+      if (headlineEl && msgEl) {
+        if (pct >= 90) {
+          headlineEl.innerHTML = `Earth Explorer <em>Superstar</em>!`;
+          msgEl.textContent = `Incredible work! You mastered Unit 5 phonics, vocabulary, and grammar.`;
+        } else if (pct >= 70) {
+          headlineEl.innerHTML = `Great <em>Detective</em> Work!`;
+          msgEl.textContent = `You know so much! Play one more round to see if you can beat your high score.`;
+        } else {
+          headlineEl.innerHTML = `Keep <em>Growing</em>!`;
+          msgEl.textContent = `Every round makes your English stronger. Hit Play Again and try to beat this score!`;
+        }
+      }
+
+      if (resScore) resScore.textContent = `${state.score} / ${total}`;
+      if (resPct) resPct.textContent = `${pct}% correct`;
+      if (resStreak) resStreak.textContent = String(state.bestStreak);
+      if (resBest) resBest.textContent = `${state.bestPercent}%`;
+      if (resGames) resGames.textContent = `${state.gamesPlayed} ${state.gamesPlayed === 1 ? `round` : `rounds`} played`;
+
+      if (breakdownEl) {
+        const partsMeta = [
+          { key: `A`, label: `Part A: Phonics & Spelling`, cls: `` },
+          { key: `B`, label: `Part B: My Words to Know`, cls: `part-b` },
+          { key: `C`, label: `Part C: Language & Conventions`, cls: `part-c` }
+        ];
+        const activeParts = partsMeta.filter(function (p) { return state.partResults[p.key].total > 0; });
+        breakdownEl.innerHTML = activeParts.map(function (p) {
+          const res = state.partResults[p.key];
+          const barPct = Math.round((res.correct / res.total) * 100);
+          return `
+            <div class="breakdown-row">
+              <div class="breakdown-row-head">
+                <span>${p.label}</span>
+                <span class="breakdown-score">${res.correct} / ${res.total} (${barPct}%)</span>
+              </div>
+              <div class="lollipop-track">
+                <div class="lollipop-bar ${p.cls}" style="width: ${barPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      playTone(true);
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       CONTROLS & NAVIGATION HANDLERS (Hoisted function declarations)
+       ========================================================================= */
+    function selectMode(mode) {
+      state.mode = mode;
+      const modeBtns = document.querySelectorAll(`.mode-btn`);
+      modeBtns.forEach(function (btn) {
+        const isSelected = btn.getAttribute(`data-mode`) === mode;
+        btn.setAttribute(`aria-pressed`, isSelected ? `true` : `false`);
+      });
+      startQuiz();
+    }
+
+    function toggleShuffle() {
+      state.shuffled = !state.shuffled;
+      const btn = document.getElementById(`btn-shuffle`);
+      const label = document.getElementById(`shuffle-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, state.shuffled ? `true` : `false`);
+      if (label) label.textContent = state.shuffled ? `Order: Shuffled` : `Order: Normal`;
+      startQuiz();
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      const btn = document.getElementById(`btn-sound`);
+      const label = document.getElementById(`sound-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, state.soundOn ? `true` : `false`);
+      if (label) label.textContent = state.soundOn ? `Sound: On` : `Sound: Off`;
+    }
+
+    function playAgain() {
+      startQuiz();
+    }
+
+    function playAgainShuffled() {
+      state.shuffled = true;
+      const btn = document.getElementById(`btn-shuffle`);
+      const label = document.getElementById(`shuffle-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, `true`);
+      if (label) label.textContent = `Order: Shuffled`;
+      startQuiz();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`keydown`, function (ev) {
+      const resultsStage = document.getElementById(`results-stage`);
+      if (resultsStage && !resultsStage.classList.contains(`is-hidden`)) return;
+
+      const q = state.deck[state.currentIndex];
+      if (!q) return;
+
+      if (!state.hasAnsweredCurrent && q.type === `mcq`) {
+        const keyMap = {
+          '1': 0, 'a': 0, 'A': 0,
+          '2': 1, 'b': 1, 'B': 1,
+          '3': 2, 'c': 2, 'C': 2,
+          '4': 3, 'd': 3, 'D': 3
+        };
+        if (Object.prototype.hasOwnProperty.call(keyMap, ev.key)) {
+          ev.preventDefault();
+          submitMcq(keyMap[ev.key]);
+        }
+      } else if (state.hasAnsweredCurrent && ev.key === `Enter`) {
+        ev.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.bestPercent === `number`) state.bestPercent = saved.bestPercent;
+            if (typeof saved.gamesPlayed === `number`) state.gamesPlayed = saved.gamesPlayed;
+          }
+        } catch (e) {
+          /* Ignore if unavailable */
+        }
+      }
+
+      startQuiz();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
