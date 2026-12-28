@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Unit 5 Chalkboard Challenge — Grade 3 Review Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Blackboard Chalk Palette */
+      --background: #14281e;              /* deep classroom slate-green edge */
+      --surface-board: #1b3628;           /* main green chalkboard surface */
+      --surface-container-low: #214030;   /* slightly lighter chalk card */
+      --surface-container: #264837;       /* interactive option well */
+      --surface-container-high: #2e5642;  /* hover & active chalk tile */
+      --surface-recessed: #12241b;        /* recessed sentence / quote box */
+
+      /* Wood chalkboard frame & tray */
+      --wood-frame: #6b4324;
+      --wood-trim: #8c5a33;
+      --wood-shadow: #3b2311;
+      --chalk-stick-white: #f7f5ea;
+      --chalk-stick-yellow: #ffe066;
+      --chalk-stick-pink: #ff9ec4;
+
+      /* Chalk Ink */
+      --on-surface: #f7f5ea;              /* crisp white chalk */
+      --on-surface-variant: #d1e0d6;      /* dusty pale chalk */
+
+      /* Chalk Outlines */
+      --outline: rgba(247, 245, 234, 0.48);
+      --outline-variant: rgba(247, 245, 234, 0.22);
+
+      /* Chalk Accents */
+      --primary: #ffe066;                 /* yellow chalk */
+      --on-primary: #14281e;
+      --primary-container: rgba(255, 224, 102, 0.16);
+      --on-primary-container: #ffe98a;
+
+      --secondary: #ff9ec4;               /* pink chalk */
+      --on-secondary: #14281e;
+      --secondary-container: rgba(255, 158, 196, 0.16);
+      --on-secondary-container: #ffc4db;
+
+      --tertiary: #8be4f2;                /* blue chalk */
+      --tertiary-container: rgba(139, 228, 242, 0.15);
+
+      --positive: #8ce99a;                /* mint-green chalk */
+      --positive-container: rgba(140, 233, 154, 0.16);
+      --warning: #ffc078;                 /* peach chalk */
+      --error: #ff8787;                   /* coral-red chalk */
+      --on-error: #14281e;
+      --error-container: rgba(255, 135, 135, 0.16);
+
+      /* Data series */
+      --data-1: #ffe066;
+      --data-2: #ff9ec4;
+      --data-3: #8be4f2;
+      --data-4: #8ce99a;
+      --data-context: rgba(247, 245, 234, 0.24);
+
+      /* Focus ring */
+      --focus: #ffe066;
+
+      /* Fonts */
+      --font-headline: 'Kalam', cursive;
+      --font-body: 'Nunito', sans-serif;
+      --font-label: 'Patrick Hand', cursive;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.75vw, 1.65rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --label-size: 0.875rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 1.5rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+
+      /* Chalkboard Textures & Shadows */
+      --board-texture:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+        radial-gradient(ellipse at 82% 78%, rgba(255, 255, 255, 0.045) 0%, transparent 50%),
+        radial-gradient(circle at 50% 45%, rgba(38, 72, 55, 0.55) 0%, rgba(16, 33, 24, 0.65) 100%);
+      --chalk-shadow-yellow: 0 6px 20px rgba(255, 224, 102, 0.18);
+      --chalk-shadow-pink: 0 6px 20px rgba(255, 158, 196, 0.18);
+      --chalk-shadow-blue: 0 6px 20px rgba(139, 228, 242, 0.18);
+      --board-frame-shadow:
+        0 18px 40px rgba(5, 12, 9, 0.65),
+        inset 0 0 0 3px var(--wood-trim),
+        inset 0 2px 14px rgba(5, 12, 9, 0.5);
+      --pop-scale: scale(1.025);
+      --lift: translateY(-2px);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Outer Wooden Chalkboard Frame */
+    .chalkboard-frame {
+      background-color: var(--surface-board);
+      background-image: var(--board-texture);
+      border: 10px solid var(--wood-frame);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--board-frame-shadow);
+      padding: var(--space-lg);
+      position: relative;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Chalkboard Header */
+    .board-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      padding-bottom: var(--space-md);
+      border-bottom: 2px dashed var(--outline-variant);
+    }
+
+    .title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chalk-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      border: 1.5px dashed var(--tertiary);
+    }
+
+    .chalk-tag-pink {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .board-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+
+    .board-title em {
+      font-style: normal;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .chalk-underline-svg {
+      display: block;
+      width: min(320px, 100%);
+      height: 14px;
+      margin-top: calc(var(--space-xs) * -0.5);
+      overflow: visible;
+    }
+
+    .board-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 58ch;
+    }
+
+    /* Live Scoreboard Panel */
+    .scoreboard-panel {
+      background: var(--surface-recessed);
+      border: 2px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .score-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-sm);
+      text-align: center;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .stat-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.pink { color: var(--secondary); }
+    .stat-value.blue { color: var(--tertiary); }
+
+    .progress-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .chalk-progress-track {
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline-variant);
+      overflow: hidden;
+      padding: 1px;
+    }
+
+    .chalk-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    /* Part Selector Tabs */
+    .part-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .part-tab {
+      appearance: none;
+      cursor: pointer;
+      min-height: 54px;
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition:
+        transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out);
+    }
+
+    .part-tab:hover {
+      transform: var(--lift);
+      background: var(--surface-container);
+    }
+
+    .part-tab.active[data-part="A"] {
+      background: var(--primary-container);
+      border-style: solid;
+      border-color: var(--primary);
+      box-shadow: var(--chalk-shadow-yellow);
+    }
+    .part-tab.active[data-part="B"] {
+      background: var(--secondary-container);
+      border-style: solid;
+      border-color: var(--secondary);
+      box-shadow: var(--chalk-shadow-pink);
+    }
+    .part-tab.active[data-part="C"] {
+      background: var(--tertiary-container);
+      border-style: solid;
+      border-color: var(--tertiary);
+      box-shadow: var(--chalk-shadow-blue);
+    }
+
+    .part-tab-text {
+      display: grid;
+      gap: 2px;
+    }
+
+    .part-tab-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    .part-tab[data-part="B"] .part-tab-kicker { color: var(--secondary); }
+    .part-tab[data-part="C"] .part-tab-kicker { color: var(--tertiary); }
+
+    .part-tab-name {
+      font-weight: 800;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .part-count-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-recessed);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Chalk Card */
+    .question-card {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: 2.5px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      position: relative;
+    }
+
+    .question-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .question-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-number-badge {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    .q-status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-recessed);
+      color: var(--on-surface-variant);
+      border: 1.5px solid var(--outline-variant);
+    }
+
+    .q-status-pill.solved {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .q-status-pill.retry {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Hint Button & Chalk Arrow */
+    .hint-control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .chalk-arrow-svg {
+      width: 34px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--body-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+      transition:
+        transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--chalk-shadow-yellow);
+    }
+
+    .btn-hint {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 2px dashed var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .btn-hint[aria-expanded="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-style: solid;
+    }
+
+    .btn-ghost {
+      background: var(--surface-recessed);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+    }
+
+    .btn-ghost.armed {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Prompt & Sentence Box */
+    .question-prompt-wrap {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-prompt {
+      margin: 0;
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .question-prompt u {
+      text-decoration-color: var(--primary);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      color: var(--primary);
+    }
+
+    .sentence-box {
+      background: var(--surface-recessed);
+      border-left: 5px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .sentence-box u {
+      text-decoration-color: var(--secondary);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 5px;
+      color: var(--secondary);
+    }
+
+    .chalk-blank {
+      display: inline-block;
+      min-width: 110px;
+      padding: 0 var(--space-sm);
+      margin: 0 var(--space-xs);
+      border-bottom: 3px dashed var(--primary);
+      text-align: center;
+      color: var(--primary);
+      font-weight: 700;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .chalk-blank.filled-correct {
+      border-bottom-style: solid;
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .chalk-blank.filled-wrong {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Hint Drawer */
+    .hint-box {
+      background: var(--secondary-container);
+      border: 2px dashed var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      gap: var(--space-xs);
+      animation: chalkFadeIn var(--dur-short) var(--ease-out);
+    }
+
+    .hint-box.visible {
+      display: grid;
+    }
+
+    .hint-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: var(--subhead-size);
+    }
+
+    .hint-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    /* Answer Choices */
+    .choices-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .choices-grid.single-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @container (max-width: 520px) {
+      .choices-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .choice-btn {
+      appearance: none;
+      cursor: pointer;
+      min-height: 56px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition:
+        transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-letter {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-recessed);
+      border: 2px solid var(--outline);
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-text u {
+      text-decoration-color: var(--primary);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      color: var(--primary);
+    }
+
+    .choice-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+
+    .choice-btn.is-correct .choice-letter {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      animation: gentleShake 260ms var(--ease-out);
+    }
+
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Word Bank Tiles (Part B) */
+    .word-bank-well {
+      background: var(--surface-recessed);
+      border: 2px dashed var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .word-bank-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .word-tile {
+      appearance: none;
+      cursor: pointer;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition:
+        transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out);
+    }
+
+    .word-tile:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--secondary);
+      background: var(--surface-container-high);
+    }
+
+    .word-tile.used-elsewhere {
+      opacity: 0.65;
+      border-style: dashed;
+    }
+
+    .word-tile.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      opacity: 1;
+    }
+
+    .word-tile.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      animation: gentleShake 260ms var(--ease-out);
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      gap: var(--space-xs);
+      border: 2px solid transparent;
+      animation: chalkFadeIn var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-banner.visible { display: grid; }
+
+    .feedback-banner.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+
+    .feedback-banner.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner.correct .feedback-title { color: var(--positive); }
+    .feedback-banner.wrong .feedback-title { color: var(--error); }
+
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Card Bottom Navigation */
+    .card-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 2px dashed var(--outline-variant);
+    }
+
+    /* Sidebar Chalkboard Question Map */
+    .board-sidebar {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .map-panel {
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .map-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .q-dot-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .q-dot {
+      appearance: none;
+      cursor: pointer;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--surface-recessed);
+      border: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform var(--dur-micro) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .q-dot:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+
+    .q-dot.current {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .q-dot.solved {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .q-dot.tried {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .legend-list {
+      display: grid;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-recessed);
+      flex-shrink: 0;
+    }
+
+    .legend-swatch.active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .legend-swatch.done {
+      border-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    /* Mastery Tip Box */
+    .chalk-tip-panel {
+      background: var(--surface-recessed);
+      border: 2px dashed var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chalk-tip-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    .chalk-tip-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Victory Banner (shown when all 30 are solved or current part is finished) */
+    .celebration-card {
+      background: var(--primary-container);
+      border: 3px dashed var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-sm);
+      text-align: center;
+      justify-items: center;
+    }
+
+    .celebration-card.visible {
+      display: grid;
+      animation: chalkFadeIn var(--dur-long) var(--ease-out);
+    }
+
+    .celebration-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--primary);
+    }
+
+    .celebration-copy {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--on-surface);
+    }
+
+    /* Chalk Ledge at Bottom of Board */
+    .chalk-ledge {
+      margin-top: var(--space-xs);
+      background: linear-gradient(180deg, var(--wood-trim) 0%, var(--wood-frame) 100%);
+      border-top: 2px solid var(--wood-shadow);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-left: calc(var(--space-lg) * -1);
+      margin-right: calc(var(--space-lg) * -1);
+      margin-bottom: calc(var(--space-lg) * -1);
+    }
+
+    .chalk-sticks-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .chalk-stick {
+      display: inline-block;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      box-shadow: 0 2px 4px var(--wood-shadow);
+    }
+
+    .chalk-stick.white { width: 46px; background: var(--chalk-stick-white); }
+    .chalk-stick.yellow { width: 38px; background: var(--chalk-stick-yellow); }
+    .chalk-stick.pink { width: 34px; background: var(--chalk-stick-pink); }
+
+    .eraser-block {
+      width: 68px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--wood-shadow);
+      border-bottom: 6px solid var(--outline);
+      box-shadow: 0 2px 6px var(--wood-shadow);
+    }
+
+    .source-credit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--chalk-stick-white);
+      margin: 0;
+    }
+
+    /* Animations */
+    @keyframes chalkFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Mobile Layout */
+    @media (max-width: 860px) {
+      .board-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .part-nav {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+      }
+      .chalkboard-frame {
+        border-width: 6px;
+        padding: var(--space-md);
+      }
+      .chalk-ledge {
+        margin-left: calc(var(--space-md) * -1);
+        margin-right: calc(var(--space-md) * -1);
+        margin-bottom: calc(var(--space-md) * -1);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .question-card {
+        padding: var(--space-md);
+      }
+      .choices-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <section class="chalkboard-frame" aria-label="Unit 5 Chalkboard Review Game">
+      <!-- Header -->
+      <header class="board-header">
+        <div class="title-block">
+          <div class="kicker-row">
+            <span class="chalk-tag">Grade 3 · Student Edition</span>
+            <span class="chalk-tag chalk-tag-pink">myView 2.2 · Unit 5 Review</span>
+          </div>
+          <h1 class="board-title">Unit 5 <em>Chalkboard</em> Challenge</h1>
+          <svg class="chalk-underline-svg" viewBox="0 0 320 14" fill="none" aria-hidden="true">
+            <path d="M4 9 C 62 3, 145 12, 212 6 C 258 2, 294 8, 315 5" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18 12 C 95 9, 180 13, 275 10" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+          </svg>
+          <p class="board-subtitle">Pick a board section, read carefully, and tap the chalk hint anytime you want a helpful clue!</p>
+        </div>
+
+        <div class="scoreboard-panel" aria-label="Student Progress">
+          <div class="score-stats">
+            <div class="stat-tile">
+              <span class="stat-label">Solved</span>
+              <span class="stat-value" id="stat-solved">0/30</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">First-Try Stars</span>
+              <span class="stat-value pink" id="stat-stars">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Streak</span>
+              <span class="stat-value blue" id="stat-streak">0</span>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Board Mastery</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="chalk-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="mastery-bar">
+              <div class="chalk-progress-fill" id="mastery-fill"></div>
+            </div>
+          </div>
+
+          <div class="utility-row">
+            <button type="button" class="btn btn-ghost" id="sound-toggle-btn" onclick="toggleSound()">
+              Sound: On
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset-board-btn" onclick="handleResetClick(this)">
+              Erase Board
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Section Tabs -->
+      <nav class="part-nav" aria-label="Review Sections">
+        <button type="button" class="part-tab active" data-part="A" id="tab-A" onclick="switchPart('A')">
+          <span class="part-tab-text">
+            <span class="part-tab-kicker">Part A · 10 Questions</span>
+            <span class="part-tab-name">Phonics &amp; Spelling</span>
+          </span>
+          <span class="part-count-pill" id="count-A">0/10</span>
+        </button>
+
+        <button type="button" class="part-tab" data-part="B" id="tab-B" onclick="switchPart('B')">
+          <span class="part-tab-text">
+            <span class="part-tab-kicker">Part B · 10 Questions</span>
+            <span class="part-tab-name">My Words to Know</span>
+          </span>
+          <span class="part-count-pill" id="count-B">0/10</span>
+        </button>
+
+        <button type="button" class="part-tab" data-part="C" id="tab-C" onclick="switchPart('C')">
+          <span class="part-tab-text">
+            <span class="part-tab-kicker">Part C · 10 Questions</span>
+            <span class="part-tab-name">Language &amp; Conventions</span>
+          </span>
+          <span class="part-count-pill" id="count-C">0/10</span>
+        </button>
+      </nav>
+
+      <!-- Celebration Card (shown when all 30 solved or section complete) -->
+      <div class="celebration-card" id="celebration-card" role="status" aria-live="polite">
+        <h2 class="celebration-title" id="celebration-title">Chalkboard Champion!</h2>
+        <p class="celebration-copy" id="celebration-copy"></p>
+      </div>
+
+      <!-- Active Question Workspace -->
+      <div class="workspace-grid">
+        <article class="question-card" aria-live="polite">
+          <div class="question-top-bar">
+            <div class="question-badges">
+              <span class="q-number-badge" id="q-badge">Part A · Question 1 of 10</span>
+              <span class="q-status-pill" id="q-status-pill">Ready</span>
+            </div>
+
+            <div class="hint-control-group">
+              <svg class="chalk-arrow-svg" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+                <path d="M2 14 C 12 4, 22 6, 31 12" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M25 6 L 32 13 L 23 15" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <button type="button" class="btn btn-hint" id="hint-btn" aria-expanded="false" aria-controls="hint-box" onclick="toggleHint()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.87c.7.51 1.15 1.32 1.25 2.13h4.5c.1-.81.55-1.62 1.25-2.13A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Chalk Hint
+              </button>
+            </div>
+          </div>
+
+          <!-- Prompt & Optional Sentence -->
+          <div class="question-prompt-wrap">
+            <h2 class="question-prompt" id="q-prompt">Loading question…</h2>
+            <div class="sentence-box" id="q-sentence" style="display: none;"></div>
+          </div>
+
+          <!-- Hint Drawer -->
+          <div class="hint-box" id="hint-box">
+            <div class="hint-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2l2.4 5.4L20 8l-4.2 3.9L17 17.5 12 14.6 7 17.5l1.2-5.6L4 8l5.6-.6L12 2z" stroke="var(--secondary)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span>Teacher Chalk Hint</span>
+            </div>
+            <p class="hint-text" id="hint-text"></p>
+          </div>
+
+          <!-- Choices Container (Multiple Choice or Word Bank) -->
+          <div id="interaction-area"></div>
+
+          <!-- Immediate Feedback -->
+          <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite">
+            <div class="feedback-title" id="feedback-title"></div>
+            <p class="feedback-body" id="feedback-body"></p>
+          </div>
+
+          <!-- Bottom Navigation -->
+          <div class="card-footer-nav">
+            <button type="button" class="btn btn-ghost" id="prev-btn" onclick="stepQuestion(-1)">
+              ← Previous
+            </button>
+            <button type="button" class="btn btn-primary" id="next-btn" onclick="stepQuestion(1)">
+              Next Question →
+            </button>
+          </div>
+        </article>
+
+        <!-- Sidebar Navigator -->
+        <aside class="board-sidebar" aria-label="Question Map and Tips">
+          <div class="map-panel">
+            <h3 class="map-heading">
+              <span id="map-title">Part A Board</span>
+              <span class="part-count-pill" id="map-part-score">0/10</span>
+            </h3>
+            <div class="q-dot-grid" id="q-dot-grid"></div>
+            <div class="legend-list">
+              <div class="legend-item">
+                <span class="legend-swatch active" aria-hidden="true"></span>
+                <span>Current question</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch done" aria-hidden="true"></span>
+                <span>Solved with chalk check</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch" aria-hidden="true"></span>
+                <span>Not solved yet</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chalk-tip-panel">
+            <h3 class="chalk-tip-title" id="part-tip-title">Phonics Reminder</h3>
+            <p class="chalk-tip-text" id="part-tip-text"></p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Classroom Chalk Tray -->
+      <footer class="chalk-ledge">
+        <div class="chalk-sticks-group" aria-hidden="true">
+          <span class="chalk-stick white"></span>
+          <span class="chalk-stick yellow"></span>
+          <span class="chalk-stick pink"></span>
+          <span class="eraser-block"></span>
+        </div>
+        <p class="source-credit">Source: myView 2.2 Unit 5 Review (Set B) · Grade 3 Student Practice</p>
+      </footer>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const PARTS_META = {
+      A: {
+        name: `Phonics & Spelling`,
+        tipTitle: `Phonics Chalk Notes`,
+        tipText: `Split twin consonants right between the letters (but/ter), keep consonant blends together (sub/tract), and remember periods on abbreviations like Mt. and St.!`
+      },
+      B: {
+        name: `My Words to Know`,
+        tipTitle: `Word Bank Strategy`,
+        tipText: `Read the whole sentence first! Try each word from the 5-word chalk bank in the blank to hear which one makes complete sense.`
+      },
+      C: {
+        name: `Language & Conventions`,
+        tipTitle: `Grammar Chalk Notes`,
+        tipText: `Use commas between 3+ items in a list (including before "and"), watch out for unnecessary commas in compound subjects, and look for prepositions like in, on, and at!`
+      }
+    };
+
+    const QUESTIONS = [
+      // PART A: Phonics and Spelling (10)
+      {
+        id: `A1`,
+        part: `A`,
+        num: 1,
+        type: `mc`,
+        prompt: `Which of the following words is divided into syllables INCORRECTLY?`,
+        sentence: ``,
+        choices: [
+          { key: `A`, html: `cot/ton` },
+          { key: `B`, html: `sud/den` },
+          { key: `C`, html: `swim/mer` },
+          { key: `D`, html: `bu/tter` }
+        ],
+        answer: `D`,
+        hint: `Remember the VCCV twin-consonant rule! When a word has two of the same consonants in the middle, split the syllables right between the twin letters.`,
+        explain: `"bu/tter" is divided incorrectly. Double consonants split right down the middle: but/ter!`
+      },
+      {
+        id: `A2`,
+        part: `A`,
+        num: 2,
+        type: `mc`,
+        prompt: `According to our textbook, what is the abbreviation of "Mountain"?`,
+        sentence: `______ Rainier is a famous volcano in Washington State.`,
+        choices: [
+          { key: `A`, html: `Mnt.` },
+          { key: `B`, html: `Mt.` },
+          { key: `C`, html: `Mou.` },
+          { key: `D`, html: `Mt` }
+        ],
+        answer: `B`,
+        hint: `Check two things: the short 2-letter form of "Mountain" AND the period at the end of the abbreviation!`,
+        explain: `Mt. (with a period) is the standard abbreviation for Mountain, as in Mt. Rainier.`
+      },
+      {
+        id: `A3`,
+        part: `A`,
+        num: 3,
+        type: `mc`,
+        prompt: `What does the word "wind" mean in the sentence below?`,
+        sentence: `A strong wind blew cinders and dust across the desert plain.`,
+        choices: [
+          { key: `A`, html: `to turn a key or handle` },
+          { key: `B`, html: `moving air in nature` },
+          { key: `C`, html: `a musical instrument` },
+          { key: `D`, html: `to wrap around a spool` }
+        ],
+        answer: `B`,
+        hint: `"Wind" is a multiple-meaning word! Read the sentence clues: something "blew cinders and dust" across the desert.`,
+        explain: `Because it blew cinders and dust, "wind" here means moving air in nature.`
+      },
+      {
+        id: `A4`,
+        part: `A`,
+        num: 4,
+        type: `mc`,
+        prompt: `Which underlined part of the word has the same vowel sound as the underlined part of the word "cr<u>aw</u>l"?`,
+        sentence: `The baby learned to cr<u>aw</u>l across the soft rug.`,
+        choices: [
+          { key: `A`, html: `gr<u>ow</u>` },
+          { key: `B`, html: `s<u>aw</u>` },
+          { key: `C`, html: `l<u>ou</u>d` },
+          { key: `D`, html: `c<u>oa</u>t` }
+        ],
+        answer: `B`,
+        hint: `Say "cr-aw-l" out loud and listen to the vowel sound of "aw." Which word has that exact same vowel sound?`,
+        explain: `Both cr<u>aw</u>l and s<u>aw</u> share the /ô/ vowel sound spelled with "aw."`
+      },
+      {
+        id: `A5`,
+        part: `A`,
+        num: 5,
+        type: `mc`,
+        prompt: `Which of the following words is divided into syllables correctly?`,
+        sentence: ``,
+        choices: [
+          { key: `A`, html: `pu/ddle` },
+          { key: `B`, html: `pudd/le` },
+          { key: `C`, html: `cau/tion` },
+          { key: `D`, html: `er/osion` }
+        ],
+        answer: `C`,
+        hint: `Twin consonants like "dd" split between the letters (pud/dle), and "erosion" starts with an open vowel syllable (e/ro/sion). Look at the "-tion" word!`,
+        explain: `"cau/tion" is divided correctly between the vowel team syllable "cau" and the final stable syllable "tion."`
+      },
+      {
+        id: `A6`,
+        part: `A`,
+        num: 6,
+        type: `mc`,
+        prompt: `What is the correct way to divide the VCCCV word "subtract" into syllables?`,
+        sentence: ``,
+        choices: [
+          { key: `A`, html: `su/btract` },
+          { key: `B`, html: `subt/ract` },
+          { key: `C`, html: `sub/tract` },
+          { key: `D`, html: `subtra/ct` }
+        ],
+        answer: `C`,
+        hint: `In a VCCCV word, keep consonant blends together! Look at "tr" — it stays together in the second syllable.`,
+        explain: `The blend "tr" stays together, so "subtract" divides cleanly into sub/tract.`
+      },
+      {
+        id: `A7`,
+        part: `A`,
+        num: 7,
+        type: `mc`,
+        prompt: `What does the word "tear" mean in the sentence below?`,
+        sentence: `Be careful not to tear the fragile map of the Grand Canyon.`,
+        choices: [
+          { key: `A`, html: `a drop of salty water from the eye` },
+          { key: `B`, html: `to rip or pull apart` },
+          { key: `C`, html: `to cry softly` },
+          { key: `D`, html: `a small puddle of water` }
+        ],
+        answer: `B`,
+        hint: `Notice the map is "fragile"! You want to be careful so you don't accidentally rip the paper.`,
+        explain: `In this sentence, "tear" (rhymes with "bear") means to rip or pull apart.`
+      },
+      {
+        id: `A8`,
+        part: `A`,
+        num: 8,
+        type: `mc`,
+        prompt: `Which of the following words is divided into syllables CORRECTLY?`,
+        sentence: ``,
+        choices: [
+          { key: `A`, html: `di/nner` },
+          { key: `B`, html: `mu/ffin` },
+          { key: `C`, html: `at/tic` },
+          { key: `D`, html: `swi/mmer` }
+        ],
+        answer: `C`,
+        hint: `Check the twin consonants in every word (nn, ff, tt, mm). Only ONE choice divides right between the twin letters!`,
+        explain: `"at/tic" splits right between the double "t" consonants! The others should be din/ner, muf/fin, and swim/mer.`
+      },
+      {
+        id: `A9`,
+        part: `A`,
+        num: 9,
+        type: `mc`,
+        prompt: `Which underlined part of the word has the same vowel sound as the underlined part of the word "str<u>aw</u>"?`,
+        sentence: ``,
+        choices: [
+          { key: `A`, html: `j<u>aw</u>` },
+          { key: `B`, html: `cl<u>ow</u>n` },
+          { key: `C`, html: `sh<u>ou</u>t` },
+          { key: `D`, html: `sn<u>ow</u>` }
+        ],
+        answer: `A`,
+        hint: `Say "str-aw" out loud and listen to the ending sound. Compare it to "jaw," "clown," "shout," and "snow."`,
+        explain: `Both str<u>aw</u> and j<u>aw</u> make the same /ô/ sound with "aw."`
+      },
+      {
+        id: `A10`,
+        part: `A`,
+        num: 10,
+        type: `mc`,
+        prompt: `According to our textbook, what is the abbreviation of "Street"?`,
+        sentence: `The public library is on Oak ______ near the post office.`,
+        choices: [
+          { key: `A`, html: `Str.` },
+          { key: `B`, html: `St.` },
+          { key: `C`, html: `St` },
+          { key: `D`, html: `Ste.` }
+        ],
+        answer: `B`,
+        hint: `Just like "Mt." for Mountain, the abbreviation for "Street" uses two letters (St) AND ends with a period!`,
+        explain: `St. (with a period) is the correct abbreviation for Street.`
+      },
+
+      // PART B: My Words to Know (10)
+      {
+        id: `B1`,
+        part: `B`,
+        num: 1,
+        type: `bank`,
+        bankGroup: `B_set1`,
+        bankWords: [`against`, `happened`, `hours`, `listen`, `products`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `Our bus ride to the Grand Canyon took three`,
+        afterBlank: `.`,
+        answer: `hours`,
+        hint: `Look for a plural time word that fits right after the number "three" on a long bus ride!`,
+        explain: `"hours" fits the time clue: a long bus ride took three hours.`
+      },
+      {
+        id: `B2`,
+        part: `B`,
+        num: 2,
+        type: `bank`,
+        bankGroup: `B_set1`,
+        bankWords: [`against`, `happened`, `hours`, `listen`, `products`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `“Do you know what`,
+        afterBlank: `to the old bridge after the heavy flood?” the young man asked his father.`,
+        answer: `happened`,
+        hint: `The young man is asking about an event in the past after a flood. Which action word ends in "-ed"?`,
+        explain: `"happened" asks what took place to the old bridge after the flood.`
+      },
+      {
+        id: `B3`,
+        part: `B`,
+        num: 3,
+        type: `bank`,
+        bankGroup: `B_set1`,
+        bankWords: [`against`, `happened`, `hours`, `listen`, `products`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `The tired hiker leaned`,
+        afterBlank: `a large rock to rest.`,
+        answer: `against`,
+        hint: `Which word tells how the hiker rested right up next to and touching the rock?`,
+        explain: `"against" shows the hiker leaned right up next to the rock for support.`
+      },
+      {
+        id: `B4`,
+        part: `B`,
+        num: 4,
+        type: `bank`,
+        bankGroup: `B_set1`,
+        bankWords: [`against`, `happened`, `hours`, `listen`, `products`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `Milk, cheese, and yogurt are popular dairy`,
+        afterBlank: `.`,
+        answer: `products`,
+        hint: `Milk, cheese, and yogurt are all foods made from milk on a dairy farm. Which plural noun names items that are made?`,
+        explain: `"products" means things that are made or grown, like dairy products.`
+      },
+      {
+        id: `B5`,
+        part: `B`,
+        num: 5,
+        type: `bank`,
+        bankGroup: `B_set1`,
+        bankWords: [`against`, `happened`, `hours`, `listen`, `products`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `Please`,
+        afterBlank: `carefully to the guide before we enter the cave.`,
+        answer: `listen`,
+        hint: `Use your ears! What should you do carefully while the cave guide is speaking?`,
+        explain: `"listen" means to pay close attention with your ears.`
+      },
+      {
+        id: `B6`,
+        part: `B`,
+        num: 6,
+        type: `bank`,
+        bankGroup: `B_set2`,
+        bankWords: [`across`, `early`, `remember`, `several`, `toward`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `Last week,`,
+        afterBlank: `students in our class brought shiny minerals for show-and-tell.`,
+        answer: `several`,
+        hint: `We need a describing word that means "more than two, but not too many" students.`,
+        explain: `"several" means more than two but not a huge number.`
+      },
+      {
+        id: `B7`,
+        part: `B`,
+        num: 7,
+        type: `bank`,
+        bankGroup: `B_set2`,
+        bankWords: [`across`, `early`, `remember`, `several`, `toward`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `The puppy ran happily`,
+        afterBlank: `its owner at the park.`,
+        answer: `toward`,
+        hint: `Which direction word means moving closer to someone?`,
+        explain: `"toward" means in the direction of its owner.`
+      },
+      {
+        id: `B8`,
+        part: `B`,
+        num: 8,
+        type: `bank`,
+        bankGroup: `B_set2`,
+        bankWords: [`across`, `early`, `remember`, `several`, `toward`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `I`,
+        afterBlank: `seeing ancient dinosaur fossils at the museum last year.`,
+        answer: `remember`,
+        hint: `The visit happened last year, so the speaker is thinking back in their mind. Which verb means "keep in your memory"?`,
+        explain: `"remember" means to recall something from the past.`
+      },
+      {
+        id: `B9`,
+        part: `B`,
+        num: 9,
+        type: `bank`,
+        bankGroup: `B_set2`,
+        bankWords: [`across`, `early`, `remember`, `several`, `toward`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `The family arrived`,
+        afterBlank: `at the train station so they would not miss our trip.`,
+        answer: `early`,
+        hint: `If you don't want to miss a train, should you arrive late or before the train leaves?`,
+        explain: `"early" means arriving ahead of time so they wouldn't miss the train.`
+      },
+      {
+        id: `B10`,
+        part: `B`,
+        num: 10,
+        type: `bank`,
+        bankGroup: `B_set2`,
+        bankWords: [`across`, `early`, `remember`, `several`, `toward`],
+        prompt: `Choose the word from the Word Bank that best completes the sentence.`,
+        beforeBlank: `A small boat sailed`,
+        afterBlank: `the calm blue lake.`,
+        answer: `across`,
+        hint: `Think about a boat traveling from one side of the lake to the other side!`,
+        explain: `"across" describes moving from one side of the lake to the other.`
+      },
+
+      // PART C: Language and Conventions (10)
+      {
+        id: `C1`,
+        part: `C`,
+        num: 1,
+        type: `mc`,
+        singleCol: true,
+        prompt: `Which of the following sentences is written correctly?`,
+        sentence: ``,
+        choices: [
+          { key: `A`, html: `Dogs cats, rabbits, and hamsters are popular pets.` },
+          { key: `B`, html: `Dogs, cats, rabbits, and, hamsters are popular pets.` },
+          { key: `C`, html: `Dogs, cats, rabbits, and hamsters are popular pets.` },
+          { key: `D`, html: `Dogs, cats rabbits and hamsters are popular pets.` }
+        ],
+        answer: `C`,
+        hint: `Count the pets in the list! Put a comma after each item before the next one, including before "and" — never AFTER "and."`,
+        explain: `A list of 3 or more items needs commas between each item ("Dogs, cats, rabbits, and hamsters"), with no comma after "and."`
+      },
+      {
+        id: `C2`,
+        part: `C`,
+        num: 2,
+        type: `mc`,
+        singleCol: true,
+        prompt: `What is the correct way to combine the following two sentences with a compound subject?`,
+        sentence: `Adam plays soccer on Saturdays. Celia plays soccer on Saturdays.`,
+        choices: [
+          { key: `A`, html: `Adam plays soccer on Saturdays, Celia plays soccer on Saturdays.` },
+          { key: `B`, html: `Adam and Celia play soccer on Saturdays.` },
+          { key: `C`, html: `Adam, and Celia play soccer on Saturdays.` },
+          { key: `D`, html: `Adam and Celia plays soccer on Saturdays.` }
+        ],
+        answer: `B`,
+        hint: `Join the two names with "and" (no comma needed between two people!), and remember that two people together use the plural verb "play."`,
+        explain: `"Adam and Celia play soccer on Saturdays." combines the two subjects without an extra comma and matches the plural verb "play."`
+      },
+      {
+        id: `C3`,
+        part: `C`,
+        num: 3,
+        type: `mc`,
+        prompt: `Choose the correct contraction to complete the sentence.`,
+        sentence: `______ important to conserve water when traveling in the desert.`,
+        choices: [
+          { key: `A`, html: `Its` },
+          { key: `B`, html: `It's` },
+          { key: `C`, html: `Its'` },
+          { key: `D`, html: `I'ts` }
+        ],
+        answer: `B`,
+        hint: `Try saying "It is important" in the blank! When you shorten "It is," where does the apostrophe replace the missing "i"?`,
+        explain: `"It's" is the contraction for "It is," with the apostrophe standing in for the missing "i."`
+      },
+      {
+        id: `C4`,
+        part: `C`,
+        num: 4,
+        type: `mc`,
+        prompt: `Choose the correct contraction to complete the sentence.`,
+        sentence: `The girl ______ find her favorite book anywhere in the classroom.`,
+        choices: [
+          { key: `A`, html: `cann't` },
+          { key: `B`, html: `can't` },
+          { key: `C`, html: `ca'nt` },
+          { key: `D`, html: `cant'` }
+        ],
+        answer: `B`,
+        hint: `To turn "cannot" into a contraction, drop the extra "no" and put the apostrophe between the "n" and the "t"!`,
+        explain: `"can't" shortens "cannot" with the apostrophe replacing the missing "n" and "o."`
+      },
+      {
+        id: `C5`,
+        part: `C`,
+        num: 5,
+        type: `mc`,
+        prompt: `What is the prepositional phrase in the sentence below?`,
+        sentence: `The children heard a colorful bird singing in the tall tree.`,
+        choices: [
+          { key: `A`, html: `The children` },
+          { key: `B`, html: `heard a colorful bird` },
+          { key: `C`, html: `in the tall tree` },
+          { key: `D`, html: `singing in` }
+        ],
+        answer: `C`,
+        hint: `A prepositional phrase begins with a location preposition (like "in," "on," or "under") and includes the noun at the end!`,
+        explain: `"in the tall tree" starts with the preposition "in" and tells where the bird was singing.`
+      },
+      {
+        id: `C6`,
+        part: `C`,
+        num: 6,
+        type: `mc`,
+        singleCol: true,
+        prompt: `What is the correct way to combine the following two sentences with a compound predicate?`,
+        sentence: `Jorge jumped on his bike. Jorge went to the park.`,
+        choices: [
+          { key: `A`, html: `Jorge jumped on his bike, went to the park.` },
+          { key: `B`, html: `Jorge jumped on his bike and went to the park.` },
+          { key: `C`, html: `Jorge and his bike went to the park.` },
+          { key: `D`, html: `Jorge jumped on his bike, and, went to the park.` }
+        ],
+        answer: `B`,
+        hint: `Both sentences have the same subject ("Jorge") doing two actions! Connect the two actions using the word "and" with no commas.`,
+        explain: `"Jorge jumped on his bike and went to the park." joins both predicates cleanly with "and."`
+      },
+      {
+        id: `C7`,
+        part: `C`,
+        num: 7,
+        type: `mc`,
+        singleCol: true,
+        prompt: `Which of the following sentences is written correctly?`,
+        sentence: ``,
+        choices: [
+          { key: `A`, html: `The family packed sandwiches, apples, and juice boxes for their picnic.` },
+          { key: `B`, html: `The family packed, sandwiches, apples, and juice boxes for their picnic.` },
+          { key: `C`, html: `The family packed sandwiches apples, and juice boxes for their picnic.` },
+          { key: `D`, html: `The family packed sandwiches, apples, and, juice boxes for their picnic.` }
+        ],
+        answer: `A`,
+        hint: `Look for commas only between the three picnic foods ("sandwiches, apples, and juice boxes") — never right after "packed" or "and"!`,
+        explain: `Commas belong between each item in the series ("sandwiches, apples, and juice boxes"), not after the verb or after "and."`
+      },
+      {
+        id: `C8`,
+        part: `C`,
+        num: 8,
+        type: `mc`,
+        singleCol: true,
+        prompt: `What is the correct way to combine the following two sentences with a compound subject?`,
+        sentence: `Jorge likes to read books. Elena likes to read books.`,
+        choices: [
+          { key: `A`, html: `Jorge likes to read books, Elena likes to read books.` },
+          { key: `B`, html: `Jorge and Elena like to read books.` },
+          { key: `C`, html: `Jorge, and Elena like to read books.` },
+          { key: `D`, html: `Jorge and Elena likes to read books.` }
+        ],
+        answer: `B`,
+        hint: `Put "Jorge and Elena" together with no comma, and choose the plural verb ("like") that sounds right for two people!`,
+        explain: `"Jorge and Elena like to read books." combines both subjects with "and" and uses the plural verb "like."`
+      },
+      {
+        id: `C9`,
+        part: `C`,
+        num: 9,
+        type: `mc`,
+        prompt: `What is the preposition in the sentence below?`,
+        sentence: `The boy put five cups on the kitchen table.`,
+        choices: [
+          { key: `A`, html: `put` },
+          { key: `B`, html: `five` },
+          { key: `C`, html: `on` },
+          { key: `D`, html: `table` }
+        ],
+        answer: `C`,
+        hint: `A preposition is a small position word that tells WHERE the cups were placed!`,
+        explain: `"on" is the preposition showing where the boy placed the five cups.`
+      },
+      {
+        id: `C10`,
+        part: `C`,
+        num: 10,
+        type: `mc`,
+        prompt: `What is the prepositional phrase in the sentence below?`,
+        sentence: `The girl left her science book at school yesterday afternoon.`,
+        choices: [
+          { key: `A`, html: `The girl left` },
+          { key: `B`, html: `her science book` },
+          { key: `C`, html: `at school` },
+          { key: `D`, html: `yesterday afternoon` }
+        ],
+        answer: `C`,
+        hint: `Find the small position word ("at") and the place noun right after it!`,
+        explain: `"at school" is the prepositional phrase (preposition "at" + noun "school") telling where the book was left.`
+      }
+    ];
+
+    let appState = {
+      currentPart: `A`,
+      currentIndexByPart: { A: 0, B: 0, C: 0 },
+      progress: {},
+      hintsOpen: {},
+      streak: 0,
+      soundEnabled: true
+    };
+
+    let audioCtx = null;
+
+    function playChime(kind) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (kind === `correct`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (kind === `wrong`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(175, now + 0.16);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.21);
+        } else {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    function getPartQuestions(part) {
+      return QUESTIONS.filter(function(q) { return q.part === part; });
+    }
+
+    function getActiveQuestion() {
+      const list = getPartQuestions(appState.currentPart);
+      const idx = appState.currentIndexByPart[appState.currentPart] || 0;
+      return list[idx] || list[0];
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence error in preview
+        }
+      }
+    }
+
+    function switchPart(part) {
+      if (!PARTS_META[part]) return;
+      appState.currentPart = part;
+      playChime(`tap`);
+      renderAll();
+      saveState();
+    }
+
+    function jumpToQuestion(part, index) {
+      appState.currentPart = part;
+      appState.currentIndexByPart[part] = index;
+      playChime(`tap`);
+      renderAll();
+      saveState();
+    }
+
+    function stepQuestion(delta) {
+      const list = getPartQuestions(appState.currentPart);
+      let idx = (appState.currentIndexByPart[appState.currentPart] || 0) + delta;
+      if (idx < 0) {
+        const order = [`A`, `B`, `C`];
+        const prevPartIdx = order.indexOf(appState.currentPart) - 1;
+        if (prevPartIdx >= 0) {
+          appState.currentPart = order[prevPartIdx];
+          appState.currentIndexByPart[appState.currentPart] = getPartQuestions(appState.currentPart).length - 1;
+        } else {
+          idx = 0;
+          appState.currentIndexByPart[appState.currentPart] = idx;
+        }
+      } else if (idx >= list.length) {
+        const order = [`A`, `B`, `C`];
+        const nextPartIdx = order.indexOf(appState.currentPart) + 1;
+        if (nextPartIdx < order.length) {
+          appState.currentPart = order[nextPartIdx];
+          appState.currentIndexByPart[appState.currentPart] = 0;
+        } else {
+          appState.currentIndexByPart[appState.currentPart] = list.length - 1;
+        }
+      } else {
+        appState.currentIndexByPart[appState.currentPart] = idx;
+      }
+      playChime(`tap`);
+      renderAll();
+      saveState();
+    }
+
+    function toggleHint() {
+      const q = getActiveQuestion();
+      if (!q) return;
+      appState.hintsOpen[q.id] = !appState.hintsOpen[q.id];
+      playChime(`tap`);
+      renderQuestion();
+      saveState();
+    }
+
+    function submitAnswer(choiceValue) {
+      const q = getActiveQuestion();
+      if (!q) return;
+
+      const existing = appState.progress[q.id] || {
+        selected: null,
+        solved: false,
+        firstTry: false,
+        attempts: 0,
+        wrongTries: []
+      };
+
+      if (existing.solved) return;
+
+      existing.attempts += 1;
+      existing.selected = choiceValue;
+
+      if (choiceValue === q.answer) {
+        existing.solved = true;
+        existing.firstTry = existing.attempts === 1;
+        appState.streak += 1;
+        playChime(`correct`);
+      } else {
+        if (!existing.wrongTries.includes(choiceValue)) {
+          existing.wrongTries.push(choiceValue);
+        }
+        appState.streak = 0;
+        playChime(`wrong`);
+      }
+
+      appState.progress[q.id] = existing;
+      renderAll();
+      saveState();
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      if (appState.soundEnabled) playChime(`tap`);
+      renderScoreboard();
+      saveState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`armed`);
+        btn.textContent = `Tap again to erase!`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`armed`);
+            btn.textContent = `Erase Board`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`armed`);
+      btn.textContent = `Erase Board`;
+
+      appState = {
+        currentPart: `A`,
+        currentIndexByPart: { A: 0, B: 0, C: 0 },
+        progress: {},
+        hintsOpen: {},
+        streak: 0,
+        soundEnabled: appState.soundEnabled
+      };
+      playChime(`tap`);
+      renderAll();
+      saveState();
+    }
+
+    function renderScoreboard() {
+      const total = QUESTIONS.length;
+      let solvedCount = 0;
+      let firstTryStars = 0;
+      const partSolved = { A: 0, B: 0, C: 0 };
+
+      QUESTIONS.forEach(function(q) {
+        const rec = appState.progress[q.id];
+        if (rec && rec.solved) {
+          solvedCount += 1;
+          partSolved[q.part] += 1;
+          if (rec.firstTry) firstTryStars += 1;
+        }
+      });
+
+      const pct = Math.round((solvedCount / total) * 100);
+
+      const elSolved = document.getElementById(`stat-solved`);
+      if (elSolved) elSolved.textContent = `${solvedCount}/${total}`;
+
+      const elStars = document.getElementById(`stat-stars`);
+      if (elStars) elStars.textContent = `${firstTryStars}`;
+
+      const elStreak = document.getElementById(`stat-streak`);
+      if (elStreak) elStreak.textContent = `${appState.streak}`;
+
+      const elPct = document.getElementById(`progress-pct`);
+      if (elPct) elPct.textContent = `${pct}%`;
+
+      const elBar = document.getElementById(`mastery-bar`);
+      if (elBar) elBar.setAttribute(`aria-valuenow`, String(solvedCount));
+
+      const elFill = document.getElementById(`mastery-fill`);
+      if (elFill) elFill.style.width = `${pct}%`;
+
+      const elSoundBtn = document.getElementById(`sound-toggle-btn`);
+      if (elSoundBtn) elSoundBtn.textContent = appState.soundEnabled ? `Sound: On` : `Sound: Off`;
+
+      [`A`, `B`, `C`].forEach(function(p) {
+        const tab = document.getElementById(`tab-${p}`);
+        if (tab) {
+          if (appState.currentPart === p) tab.classList.add(`active`);
+          else tab.classList.remove(`active`);
+        }
+        const pill = document.getElementById(`count-${p}`);
+        if (pill) pill.textContent = `${partSolved[p]}/10`;
+      });
+
+      const celebCard = document.getElementById(`celebration-card`);
+      const celebTitle = document.getElementById(`celebration-title`);
+      const celebCopy = document.getElementById(`celebration-copy`);
+      if (celebCard && celebTitle && celebCopy) {
+        if (solvedCount === total) {
+          celebCard.classList.add(`visible`);
+          celebTitle.textContent = `Gold-Chalk Champion! All 30 Solved!`;
+          celebCopy.textContent = `Amazing job finishing the entire Unit 5 Review! You earned ${firstTryStars} First-Try Stars out of 30.`;
+        } else if (partSolved[appState.currentPart] === 10) {
+          celebCard.classList.add(`visible`);
+          celebTitle.textContent = `Part ${appState.currentPart} Complete!`;
+          celebCopy.textContent = `You solved all 10 questions in ${PARTS_META[appState.currentPart].name}. Pick another section tab above to keep playing!`;
+        } else {
+          celebCard.classList.remove(`visible`);
+        }
+      }
+    }
+
+    function renderSidebar() {
+      const part = appState.currentPart;
+      const list = getPartQuestions(part);
+      const activeIdx = appState.currentIndexByPart[part] || 0;
+
+      let partSolvedCount = 0;
+      list.forEach(function(q) {
+        if (appState.progress[q.id] && appState.progress[q.id].solved) partSolvedCount += 1;
+      });
+
+      const mapTitle = document.getElementById(`map-title`);
+      if (mapTitle) mapTitle.textContent = `Part ${part} Board`;
+
+      const mapScore = document.getElementById(`map-part-score`);
+      if (mapScore) mapScore.textContent = `${partSolvedCount}/10`;
+
+      const grid = document.getElementById(`q-dot-grid`);
+      if (grid) {
+        grid.innerHTML = ``;
+        list.forEach(function(q, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `q-dot`;
+          const rec = appState.progress[q.id];
+          if (idx === activeIdx) btn.classList.add(`current`);
+          if (rec && rec.solved) btn.classList.add(`solved`);
+          else if (rec && rec.attempts > 0) btn.classList.add(`tried`);
+
+          btn.textContent = rec && rec.solved ? `✓` : String(q.num);
+          btn.setAttribute(`aria-label`, `Part ${part} Question ${q.num}${rec && rec.solved ? `, solved` : ``}`);
+          btn.onclick = function() { jumpToQuestion(part, idx); };
+          grid.appendChild(btn);
+        });
+      }
+
+      const tipTitle = document.getElementById(`part-tip-title`);
+      if (tipTitle) tipTitle.textContent = PARTS_META[part].tipTitle;
+
+      const tipText = document.getElementById(`part-tip-text`);
+      if (tipText) tipText.textContent = PARTS_META[part].tipText;
+    }
+
+    function renderQuestion() {
+      const q = getActiveQuestion();
+      if (!q) return;
+
+      const rec = appState.progress[q.id] || {
+        selected: null,
+        solved: false,
+        firstTry: false,
+        attempts: 0,
+        wrongTries: []
+      };
+
+      const qBadge = document.getElementById(`q-badge`);
+      if (qBadge) qBadge.textContent = `Part ${q.part} · Question ${q.num} of 10`;
+
+      const statusPill = document.getElementById(`q-status-pill`);
+      if (statusPill) {
+        statusPill.className = `q-status-pill`;
+        if (rec.solved) {
+          statusPill.classList.add(`solved`);
+          statusPill.textContent = rec.firstTry ? `First-Try Star! ★` : `Solved ✓`;
+        } else if (rec.attempts > 0) {
+          statusPill.classList.add(`retry`);
+          statusPill.textContent = `Try Again`;
+        } else {
+          statusPill.textContent = `Ready`;
+        }
+      }
+
+      const qPrompt = document.getElementById(`q-prompt`);
+      if (qPrompt) qPrompt.innerHTML = q.prompt;
+
+      const qSentence = document.getElementById(`q-sentence`);
+      if (qSentence) {
+        if (q.type === `bank`) {
+          qSentence.style.display = `block`;
+          const filledWord = rec.solved
+            ? q.answer
+            : (rec.selected ? rec.selected : `__________`);
+          let blankClass = `chalk-blank`;
+          if (rec.solved) blankClass += ` filled-correct`;
+          else if (rec.selected && rec.selected !== q.answer) blankClass += ` filled-wrong`;
+
+          qSentence.innerHTML = `${q.beforeBlank} <span class="${blankClass}">${filledWord}</span> ${q.afterBlank}`;
+        } else if (q.sentence) {
+          qSentence.style.display = `block`;
+          qSentence.innerHTML = q.sentence;
+        } else {
+          qSentence.style.display = `none`;
+          qSentence.innerHTML = ``;
+        }
+      }
+
+      // Hint Box
+      const hintOpen = Boolean(appState.hintsOpen[q.id]);
+      const hintBtn = document.getElementById(`hint-btn`);
+      const hintBox = document.getElementById(`hint-box`);
+      const hintText = document.getElementById(`hint-text`);
+      if (hintBtn) hintBtn.setAttribute(`aria-expanded`, hintOpen ? `true` : `false`);
+      if (hintBox) {
+        if (hintOpen) hintBox.classList.add(`visible`);
+        else hintBox.classList.remove(`visible`);
+      }
+      if (hintText) hintText.textContent = q.hint;
+
+      // Choices or Word Bank
+      const area = document.getElementById(`interaction-area`);
+      if (area) {
+        area.innerHTML = ``;
+
+        if (q.type === `mc`) {
+          const label = document.createElement(`p`);
+          label.className = `choices-label`;
+          label.textContent = `Pick the best chalk answer:`;
+          area.appendChild(label);
+
+          const grid = document.createElement(`div`);
+          grid.className = q.singleCol ? `choices-grid single-col` : `choices-grid`;
+
+          q.choices.forEach(function(ch) {
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `choice-btn`;
+            if (rec.solved) {
+              btn.disabled = true;
+              if (ch.key === q.answer) btn.classList.add(`is-correct`);
+            } else if (rec.wrongTries && rec.wrongTries.includes(ch.key)) {
+              btn.classList.add(`is-wrong`);
+            }
+
+            btn.innerHTML = `<span class="choice-letter">${ch.key}</span><span class="choice-text">${ch.html}</span>`;
+            btn.onclick = function() { submitAnswer(ch.key); };
+            grid.appendChild(btn);
+          });
+
+          area.appendChild(grid);
+        } else {
+          // Part B: 5-word bank
+          const well = document.createElement(`div`);
+          well.className = `word-bank-well`;
+
+          const label = document.createElement(`p`);
+          label.className = `choices-label`;
+          label.textContent = `Chalk Word Bank (tap a word to fill the blank):`;
+          well.appendChild(label);
+
+          // Find which words in this 5-word group are already solved in OTHER questions
+          const solvedInGroup = {};
+          QUESTIONS.forEach(function(other) {
+            if (other.bankGroup === q.bankGroup && other.id !== q.id) {
+              const oRec = appState.progress[other.id];
+              if (oRec && oRec.solved) solvedInGroup[other.answer] = true;
+            }
+          });
+
+          const tilesRow = document.createElement(`div`);
+          tilesRow.className = `word-bank-tiles`;
+
+          q.bankWords.forEach(function(word) {
+            const tile = document.createElement(`button`);
+            tile.type = `button`;
+            tile.className = `word-tile`;
+            const isUsedElsewhere = Boolean(solvedInGroup[word]);
+
+            if (rec.solved) {
+              tile.disabled = true;
+              if (word === q.answer) tile.classList.add(`is-correct`);
+            } else {
+              if (isUsedElsewhere) tile.classList.add(`used-elsewhere`);
+              if (rec.wrongTries && rec.wrongTries.includes(word)) {
+                tile.classList.add(`is-wrong`);
+              }
+            }
+
+            tile.textContent = isUsedElsewhere && !rec.solved ? `${word} ✓` : word;
+            tile.onclick = function() { submitAnswer(word); };
+            tilesRow.appendChild(tile);
+          });
+
+          well.appendChild(tilesRow);
+          area.appendChild(well);
+        }
+      }
+
+      // Feedback banner
+      const fb = document.getElementById(`feedback-banner`);
+      const fbTitle = document.getElementById(`feedback-title`);
+      const fbBody = document.getElementById(`feedback-body`);
+      if (fb && fbTitle && fbBody) {
+        fb.className = `feedback-banner`;
+        if (rec.solved) {
+          fb.classList.add(`visible`, `correct`);
+          fbTitle.textContent = rec.firstTry ? `★ Awesome! First-Try Star!` : `✓ Great job!`;
+          fbBody.textContent = q.explain;
+        } else if (rec.attempts > 0) {
+          fb.classList.add(`visible`, `wrong`);
+          fbTitle.textContent = `Not quite — try another choice!`;
+          fbBody.textContent = `Tip: Tap the pink "Chalk Hint" button above if you want a helpful clue.`;
+        }
+      }
+
+      // Bottom Prev / Next buttons
+      const prevBtn = document.getElementById(`prev-btn`);
+      const nextBtn = document.getElementById(`next-btn`);
+      const idx = appState.currentIndexByPart[appState.currentPart] || 0;
+      if (prevBtn) prevBtn.disabled = (appState.currentPart === `A` && idx === 0);
+      if (nextBtn) {
+        const isVeryLast = (appState.currentPart === `C` && idx === 9);
+        nextBtn.disabled = isVeryLast;
+        nextBtn.textContent = idx === 9 && appState.currentPart !== `C`
+          ? `Go to Part ${appState.currentPart === `A` ? `B` : `C`} →`
+          : `Next Question →`;
+      }
+    }
+
+    function renderAll() {
+      renderScoreboard();
+      renderSidebar();
+      renderQuestion();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.currentPart && PARTS_META[saved.currentPart]) {
+              appState.currentPart = saved.currentPart;
+            }
+            if (saved.currentIndexByPart) {
+              appState.currentIndexByPart = Object.assign({ A: 0, B: 0, C: 0 }, saved.currentIndexByPart);
+            }
+            if (saved.progress) appState.progress = saved.progress;
+            if (saved.hintsOpen) appState.hintsOpen = saved.hintsOpen;
+            if (typeof saved.streak === `number`) appState.streak = saved.streak;
+            if (typeof saved.soundEnabled === `boolean`) appState.soundEnabled = saved.soundEnabled;
+          }
+        } catch (e) {
+          // Proceed with fresh board state
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
